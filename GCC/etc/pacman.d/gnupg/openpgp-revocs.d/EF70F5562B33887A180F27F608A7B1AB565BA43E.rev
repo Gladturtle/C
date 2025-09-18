@@ -1,0 +1,37 @@
+This is a revocation certificate for the OpenPGP key:
+
+pub   rsa4096 2025-09-17 [S]
+      EF70F5562B33887A180F27F608A7B1AB565BA43E
+uid          Pacman Keyring Master Key <pacman@localhost>
+
+A revocation certificate is a kind of "kill switch" to publicly
+declare that a key shall not anymore be used.  It is not possible
+to retract such a revocation certificate once it has been published.
+
+Use it to revoke this key in case of a compromise or loss of
+the secret key.  However, if the secret key is still accessible,
+it is better to generate a new revocation certificate and give
+a reason for the revocation.  For details see the description of
+of the gpg command "--generate-revocation" in the GnuPG manual.
+
+To avoid an accidental use of this file, a colon has been inserted
+before the 5 dashes below.  Remove this colon with a text editor
+before importing and publishing this revocation certificate.
+
+:-----BEGIN PGP PUBLIC KEY BLOCK-----
+Comment: This is a revocation certificate
+
+iQI2BCABCAAgFiEE73D1VisziHoYDyf2CKexq1ZbpD4FAmjKvtcCHQAACgkQCKex
+q1ZbpD7DrQ//R7Ne0y6QQkBif2u3edvRyjlklLepaTJG/uOKxTvOz1wtrliz/u59
+KRdJTPSdM+BxXtHyqa2VMg48FY8gspv9OATDMEuzK2ngAy3e7vR5Z0AYZinXgL93
+qRbSwcPuFAfcUoHJM42au8QB8y018KzOlvv4vd2SziIQYiUidueN3O+1vDwC/0nE
+mDF0RNR2c5g6U9OEPwr4H4rY40YKIw+RXi9bo7O72vY2mpTzq1/7Nx4R++4wH9J7
+mUB90BeI8Rp0oGkk79LkRzhj/Z/XzG2hTd3kUK/z0qFvacAoEKL5WecW4U/eJR/v
+lpAUgUwBoDUIRXGst936YC3BgjnXPQU0DqKmWjv8bXtmg/UUI99v9ncS1/9pgL/f
+keVuhzRfWOc8WOG6cUdeVVlEvuZfflh6K7OD61VIaFqDwyunhVpFPUKPq7Dti79d
+uLSZ0Fg98GKVqX+xPeqLC50xusULkbZ88dhIU92aSqibtLQEwn0W6/VItQn/PMO+
+23Vho1djDs01Qo86IFafw0nLNys2WOmm6+MLXLdvx7Q+4bGB8RutEOslYnI+Is2/
+/aoGpAbftfBTKSSGDuKNZ/j6aYr9+LObtLE71vIPBKE65V7iQ3KQ7B6n33NKWHeN
+/3t2qa5UiVsPNlExpkxDrcjdDgJsti7cxPNzuJJR2K2JA3RyXl04gHo=
+=D6dc
+-----END PGP PUBLIC KEY BLOCK-----
