@@ -1,3 +1,4 @@
+
 #include <stdlib.h>  
 #include <stdio.h> 
 #include <limits.h>
@@ -8,44 +9,101 @@ typedef struct node{
     struct node * left;
     struct node * right;
 }node;
-int insert(node * head,int value){
-    node * temp = head;
-    while (0==0)
+typedef struct node_q{
+    node *  data;
+    struct node_q * next;
+}node_q;
+node* dequeue(node_q ** head)
+{
+    node * value = (*head)->data;
+    node_q * nh = (*head)->next;
+    free(*head);
+    (*head) = nh;
+    return value;
+    
+    
+}
+void enqueue(node_q ** tail,node * value)
+{
+    node_q * add = (node_q*)malloc(sizeof(node_q));
+    (*tail)->next = add;
+    (*tail) = add;
+    (*tail)->data = value;
+    (*tail)->next = NULL;
+}
+
+
+int insert(node * head,int value,node_q** head_q,node_q** tail_q)
+{
+    node * temp = dequeue(head_q);
+    printf("amazing halls");
+    if (temp->left==NULL)
     {
-        node * n_l = temp->left;
-        node * n_r = temp->right;
-        if (n_l==NULL)
-        {
-            node * n = (node*)malloc(sizeof(node));
-            n->data = value;
-            n->left = NULL;
-            n->right = NULL;
-            n_l == n;
-            return true;
-
-
-        }
-        else if ( n_r==NULL)
-        {
-            node * n = (node*)malloc(sizeof(node));
-            n->data = value ;
-            n->left = NULL;
-            n->right = NULL;
-            n_l == n;
-            return true;
-        }
-        else
-        {   
-
-           return insert(n_l,value) || insert(n_r,value);
-        }
-        
-
+        printf("hellos");
+        node * add = (node*)malloc(sizeof(node));
+        temp->left = add;
+        add->data = value;
+        add->left = NULL;
+        add->right = NULL;
+        return 0;
     }
+    else if (temp->right==NULL)
+    {
+        node * add = (node*)malloc(sizeof(node));
+        temp->right = add;
+        add->data = value;
+        add->left = NULL;
+        add->right = NULL;
+        return 0;
+    }
+
+    enqueue(tail_q,temp->left);
+    enqueue(tail_q,temp->right);
+
+    return insert(temp,value,head_q,tail_q);
+    
+
+
+    
+}
+
+void cls(node_q ** tail_q, node_q ** head_q)
+{
+    while ((*head_q)!=NULL)
+    {
+        dequeue(head_q);
+        printf("S");
+    }
+    free(tail_q);
+    free(head_q);
+
+}
+
 int main()
 {
-    insert 
+    
+    node * head = (node*)malloc(sizeof(node));
+    head->data = 1;
+    head->left = NULL;
+    head->right = NULL;
+    node_q * head_q = (node_q*)malloc(sizeof(node_q));
+    head_q->data = head;
+    head_q->next = NULL;
+    node_q * tail_q = (node_q*)malloc(sizeof(node_q));
+    tail_q = head_q;
+
+    
+
+
+    
+    
+    /*for (int i = 0; i<10;i++){insert(head,i,&head_q,&tail_q);
+        cls(&head_q,&tail_q);
+        printf("%d",i);
+    
+    }
+    printf("balls");*/
+    printf("oupit");
     return 0;
 }
     
-}
